@@ -1,7 +1,7 @@
 FROM chinachu/mirakurun
 
 # ビルド環境構築
-RUN apt update && apt install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     git \
     autoconf \
@@ -9,11 +9,27 @@ RUN apt update && apt install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
+# libaribb25のインストール
+WORKDIR /tmp
+RUN wget -nv https://github.com/tsukumijima/libaribb25/releases/download/v0.2.9/libaribb25_0.2.9_amd64.deb && \
+    apt-get install -y --no-install-recommends ./libaribb25_0.2.9_amd64.deb && \
+    rm ./libaribb25_0.2.9_amd64.deb
+
 # recisdbのインストール
 WORKDIR /tmp
-RUN wget https://github.com/kazuki0824/recisdb-rs/releases/download/1.2.3/recisdb_1.2.3-1_amd64.deb
-RUN apt install ./recisdb_1.2.3-1_amd64.deb
-RUN rm ./recisdb_1.2.3-1_amd64.deb
+RUN wget -nv https://github.com/kazuki0824/recisdb-rs/releases/download/1.2.3/recisdb_1.2.3-1_amd64.deb && \
+    apt-get install -y --no-install-recommends ./recisdb_1.2.3-1_amd64.deb && \
+    rm ./recisdb_1.2.3-1_amd64.deb
+
+# recpt1のインストール
+WORKDIR /tmp
+RUN git clone --depth=1 https://github.com/stz2012/recpt1.git
+WORKDIR /tmp/recpt1/recpt1
+RUN ./autogen.sh && \
+    ./configure && \
+    make -j "$(nproc)" && \
+    make install && \
+    make clean
 
 # healthcheckスクリプトの配置
 COPY healthcheck.sh /usr/local/bin/healthcheck.sh

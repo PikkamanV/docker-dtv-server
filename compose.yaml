@@ -34,14 +34,50 @@ services:
       retries: 10
       start_period: "5s"
 
+  mirakurun_init:
+    image: mirakurun
+    container_name: Mirakurun_init_container
+    build:
+      context: ./mirakurun
+    depends_on:
+      mirakurun:
+        condition: service_healthy
+    network_mode: host
+    command: [ "sh", "-c", "until wget -nv --spider http://localhost:40772/api/status; do sleep 3; done" ]
+
+  edcb_chscan:
+    image: edcb
+    container_name: EDCB_ChScan
+    build:
+      context: ./EDCB
+    depends_on:
+      mirakurun_init:
+        condition: service_completed_successfully
+    network_mode: host
+    volumes:
+      - type: bind
+        source: "./EDCB/edcb/Common.ini"
+        target: "/var/local/edcb/Common.ini"
+      - type: bind
+        source: "./EDCB/edcb/EpgDataCap_Bon.ini"
+        target: "/var/local/edcb/EpgDataCap_Bon.ini"
+      - type: bind
+        source: "./EDCB/edcb/EpgTimerSrv.ini"
+        target: "/var/local/edcb/EpgTimerSrv.ini"
+      - type: bind
+        source: "./EDCB/edcb/Setting"
+        target: "/var/local/edcb/Setting"
+
   edcb:
     image: edcb
     container_name: EDCB
     build:
       context: ./EDCB
     depends_on:
-      mirakurun:
-        condition: service_healthy
+      mirakurun_init:
+        condition: service_completed_successfully
+      edcb_chscan:
+        condition: service_completed_successfully
     restart: always
     network_mode: host
     command: /usr/local/bin/EpgTimerSrv
@@ -71,8 +107,8 @@ services:
     build:
       context: ./KonomiTV
     depends_on:
-      mirakurun:
-        condition: service_healthy
+      mirakurun_init:
+        condition: service_completed_successfully
       edcb:
         condition: service_started
     restart: always
