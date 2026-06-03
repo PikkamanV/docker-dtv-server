@@ -1,3 +1,9 @@
 [SET]
+BSBasicOnly=0
+CS1BasicOnly=1
+CS2BasicOnly=1
+CS3BasicOnly=1
 RecFolderPath0=/record
 RecFolderNum=1
+RecInfoFolder=/record_info
+RecInfoDelFile=0

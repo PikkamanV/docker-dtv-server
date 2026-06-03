@@ -14,7 +14,7 @@ SaveDebugLog=0
 TimeSync=0
 AutoDelRecInfo=0
 AutoDelRecInfoNum=100
-TSExt=.ts
+TSExt=.m2ts
 [TVTEST]
 Num=3
 0=BonDriver_LinuxMirakc.so
@@ -26,12 +26,12 @@ GetEpg=0
 EPGCount=0
 Priority=0
 [BonDriver_LinuxMirakc_T.so]
-Count=2
+Count=4
 GetEpg=1
-EPGCount=1
+EPGCount=2
 Priority=1
 [BonDriver_LinuxMirakc_S.so]
-Count=2
+Count=4
 GetEpg=1
-EPGCount=1
+EPGCount=2
 Priority=2

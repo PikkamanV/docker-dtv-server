@@ -73,23 +73,26 @@ EPGCount=0 ; EPG取得に使用するチューナー数
 Priority=0
 
 [BonDriver_LinuxMirakc_T.so] ; 地デジ
-Count=2
+Count=4
 GetEpg=1
-EPGCount=1
+EPGCount=2
 Priority=1
 [BonDriver_LinuxMirakc_S.so] ; BS/CS
-Count=2
+Count=4
 GetEpg=1
-EPGCount=1
+EPGCount=2
 Priority=2
 ```
 
-デフォルトの録画保存先ディレクトリは`EDCB/record`に設定されています。必要に応じてcompose.yamlのedcbサービスのボリューム設定を変更してください。
+このブランチの compose.yaml では録画ファイルを `/mnt/sdb1/raw_videos/raw_videos`、録画情報を `/mnt/sdb1/raw_videos/raw_videos_info` に保存します。必要に応じて edcb サービスのボリューム設定を変更してください。
 
 ```yaml
       - type: bind
-        source: "./EDCB/record" # ここを変更
+        source: "/mnt/sdb1/raw_videos/raw_videos" # ここを変更
         target: "/record"
+      - type: bind
+        source: "/mnt/sdb1/raw_videos/raw_videos_info" # ここを変更
+        target: "/record_info"
 ```
 
 #### KonomiTV
