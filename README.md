@@ -112,6 +112,24 @@ cp ./KonomiTV/config.example.yaml ./KonomiTV/config.yaml
 docker compose up -d
 ```
 
+### 録画先ストレージのメンテナンス
+
+録画先 HDD の移行や容量整理を行う場合は、EDCB の予約情報と KonomiTV の録画済み DB を保護するため、先に KonomiTV と EDCB を停止して状態をバックアップします。
+
+```bash
+scripts/record-storage-maintenance.sh prepare
+```
+
+新しい録画先へコピーする場合は、削除を伴わない `copy` を使います。コピー後に `compose.yaml` と `KonomiTV/config.yaml` の録画先パスを更新してください。
+
+```bash
+scripts/record-storage-maintenance.sh copy /new/path/raw_videos /new/path/raw_videos_info
+scripts/record-storage-maintenance.sh check /new/path/raw_videos /new/path/raw_videos_info
+scripts/record-storage-maintenance.sh start /new/path/raw_videos /new/path/raw_videos_info
+```
+
+`check` は `Reserve.txt` / `EpgAutoAdd.txt` などの EDCB 状態ファイルと録画先ディレクトリを確認し、未マウントで空のディレクトリに見える場合は起動を止めます。
+
 ## 紹介記事
 
 fork元の紹介記事はこちら
