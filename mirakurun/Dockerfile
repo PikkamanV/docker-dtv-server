@@ -1,4 +1,4 @@
-FROM chinachu/mirakurun
+FROM chinachu/mirakurun:4.1.2
 
 # ビルド環境構築
 RUN apt-get update && apt-get install -y --no-install-recommends \
